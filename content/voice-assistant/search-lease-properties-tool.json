@@ -1,0 +1,28 @@
+{
+  "type": "function",
+  "function": {
+    "name": "searchLeaseProperties",
+    "description": "Search approved synthetic lease listings by five-digit ZIP code and minimum bedroom count.",
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "zipCode": {
+          "type": "string",
+          "pattern": "^[0-9]{5}$",
+          "description": "Exactly five numeric ZIP-code digits, including leading zeros."
+        },
+        "minimumBedrooms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20,
+          "description": "A nonnegative whole-number bedroom count."
+        }
+      },
+      "required": [
+        "zipCode",
+        "minimumBedrooms"
+      ]
+    }
+  }
+}
