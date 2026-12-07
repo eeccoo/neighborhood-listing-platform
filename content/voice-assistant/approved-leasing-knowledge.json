@@ -1,0 +1,34 @@
+{
+  "recordType": "synthetic-course-demo",
+  "propertyId": "lease-201",
+  "name": "Sunset Courtyard Apartment",
+  "address": {
+    "city": "Los Angeles",
+    "state": "CA",
+    "zipCode": "90026"
+  },
+  "availability": "Available for demonstration",
+  "monthlyRentUsd": 2450,
+  "bedrooms": 2,
+  "bathrooms": 1,
+  "petPolicy": {
+    "allowed": true,
+    "maximumPets": 1,
+    "refundableDepositUsd": 300
+  },
+  "utilitiesIncluded": ["water"],
+  "utilitiesNotVerified": [
+    "electricity",
+    "gas",
+    "internet",
+    "previous occupant utility bills"
+  ],
+  "approvedKnowledgeStatement": "One pet is permitted with a refundable $300 pet deposit.",
+  "prohibitedClaims": [
+    "free property",
+    "guaranteed approval",
+    "utility cost estimates",
+    "legal lease interpretation",
+    "demographic or protected-trait recommendations"
+  ]
+}
