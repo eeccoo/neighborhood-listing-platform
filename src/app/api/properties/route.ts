@@ -22,6 +22,27 @@ const PUBLIC_PROPERTY_COLUMNS = [
 ].join(",");
 
 export async function GET() {
+    if (
+    process.env.CHAOS_PROPERTIES_API_FAILURE === "true"
+  ) {
+    console.warn(
+      "Chaos drill: simulated property database outage.",
+    );
+
+    return NextResponse.json(
+      {
+        error:
+          "Simulated database service interruption.",
+      },
+      {
+        status: 503,
+        headers: {
+          "Cache-Control": "no-store",
+          "Retry-After": "5",
+        },
+      },
+    );
+  }
   try {
     const supabase = await createSupabaseServerClient();
 
@@ -38,9 +59,25 @@ export async function GET() {
         { status: 500 },
       );
     }
+    const properties = (data ?? []).map(
+      (property, index) => {
+        if (
+          index === 0 &&
+          process.env.CHAOS_PROPERTY_IMAGE_FAILURE ===
+            "true"
+        ) {
+          return {
+            ...(property as unknown as Record<string, unknown>),
+            image_path:
+              "/intentionally-missing-chaos-image.jpg",
+          };
+        }
 
+        return property;
+      },
+    );
     return NextResponse.json(
-      { properties: data },
+      { properties },
       {
         status: 200,
         headers: {

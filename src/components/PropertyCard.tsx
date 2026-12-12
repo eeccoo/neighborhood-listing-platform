@@ -11,6 +11,8 @@ export default function PropertyCard({
   priority = false,
 }: PropertyCardProps) {
   const [isSaved, setIsSaved] = useState(false);
+  const [hasImageError, setHasImageError] =
+  useState(false);
 
   const formattedPrice = new Intl.NumberFormat("en-US", {
     style: "currency",
@@ -29,14 +31,25 @@ export default function PropertyCard({
       aria-labelledby={headingId}
       className="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
     >
-      <Image
-        src={property.imagePath}
-        alt={`Illustration representing ${property.title} at ${property.streetAddress}, ${property.city}, ${property.state}`}
-        width={640}
-        height={360}
-        priority={priority}
-        className="aspect-video w-full object-cover"
-      />
+      {hasImageError || !property.imagePath ? (
+  <div
+    role="img"
+    aria-label={`Property photo unavailable for ${property.title} at ${property.streetAddress}, ${property.city}, ${property.state}`}
+    className="flex aspect-video w-full items-center justify-center bg-slate-200 px-6 text-center font-semibold text-slate-700"
+  >
+    Property Photo Unavailable
+  </div>
+) : (
+  <Image
+    src={property.imagePath}
+    alt={`Illustration representing ${property.title} at ${property.streetAddress}, ${property.city}, ${property.state}`}
+    width={640}
+    height={360}
+    priority={priority}
+    onError={() => setHasImageError(true)}
+    className="aspect-video w-full object-cover"
+  />
+)}
 
       <div className="flex flex-1 flex-col p-5">
         <h3
@@ -76,12 +89,21 @@ export default function PropertyCard({
             {isSaved ? "Saved" : "Save property"}
           </button>
 
-          <Link
-            href={property.detailsUrl}
-            className="rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2"
-          >
-            View details for {property.streetAddress}
-          </Link>
+          {property.detailsUrl ? (
+  <Link
+    href={property.detailsUrl}
+    className="rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2"
+  >
+    View details for {property.streetAddress}
+  </Link>
+) : (
+  <span
+    aria-disabled="true"
+    className="rounded-lg bg-slate-200 px-4 py-2 font-semibold text-slate-600"
+  >
+    Property details unavailable
+  </span>
+)}
         </div>
       </div>
     </article>
