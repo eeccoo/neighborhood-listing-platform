@@ -52,7 +52,8 @@ export default function SearchFilters({
 
   return (
     <section
-      aria-labelledby="search-filters-heading"
+  role="search"
+  aria-labelledby="search-filters-heading"
       className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
     >
       <h2

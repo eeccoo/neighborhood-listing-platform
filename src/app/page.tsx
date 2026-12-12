@@ -84,6 +84,7 @@
     const [loadError, setLoadError] = useState<
       string | null
     >(null);
+    const [retryAttempt, setRetryAttempt] = useState(0);
 
     useEffect(() => {
       const abortController = new AbortController();
@@ -131,7 +132,7 @@
       return () => {
         abortController.abort();
       };
-    }, []);
+    }, [retryAttempt]);
 
     const filteredProperties = properties.filter(
       (property) => {
@@ -160,9 +161,15 @@
     ) {
       setFilters(submittedFilters);
     }
+    function handleRetryConnection() {
+  setRetryAttempt((currentAttempt) => currentAttempt + 1);
+}
 
     return (
-      <main className="min-h-screen bg-slate-50 px-6 py-12 text-slate-950">
+      <main
+  id="main-content"
+  className="min-h-screen bg-slate-50 px-6 py-12 text-slate-950"
+>
         <div className="mx-auto max-w-7xl">
           <header className="max-w-3xl">
             <p className="font-semibold uppercase tracking-widest text-blue-700">
@@ -244,12 +251,27 @@ currentTime={sponsorNow.toISOString()}
               Loading property listings…
             </p>
           ) : loadError ? (
-            <p
-              role="alert"
-              className="mt-6 rounded-lg border border-red-300 bg-red-50 p-5 text-red-900"
-            >
-              {loadError}
-            </p>
+  <div
+    role="alert"
+    aria-live="assertive"
+    className="mt-6 rounded-lg border border-red-300 bg-red-50 p-5 text-red-900"
+  >
+    <h3 className="font-bold">
+      Service Temporarily Unavailable
+    </h3>
+
+    <p className="mt-1">
+      {loadError}
+    </p>
+
+    <button
+      type="button"
+      onClick={handleRetryConnection}
+      className="mt-4 rounded-lg bg-red-800 px-4 py-2 font-semibold text-white hover:bg-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2"
+    >
+      Retry Connection
+    </button>
+  </div>
           ) : filteredProperties.length > 0 ? (
             <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {filteredProperties.map(
