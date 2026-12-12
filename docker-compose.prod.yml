@@ -1,0 +1,11 @@
+services:
+  app:
+    build: .
+    env_file:
+      - .env.local
+    environment:
+      FRONTEND_URL: http://localhost:5000
+      CHAOS_PROPERTIES_API_FAILURE: "false"
+      CHAOS_PROPERTY_IMAGE_FAILURE: "false"
+    ports:
+      - "127.0.0.1:5000:5000"

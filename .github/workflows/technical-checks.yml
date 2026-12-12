@@ -1,0 +1,37 @@
+name: Technical checks
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - name: Start the production app and run Lighthouse
+        run: |
+          cp -r public .next/standalone/public
+          cp -r .next/static .next/standalone/.next/static
+          HOSTNAME=127.0.0.1 PORT=5000 node .next/standalone/server.js > /tmp/next.log 2>&1 &
+          curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 \
+            http://127.0.0.1:5000/ -o /dev/null
+          npx --yes lighthouse http://127.0.0.1:5000/ \
+            --only-categories=accessibility \
+            --chrome-flags="--headless --no-sandbox" \
+            --output=json --output-path=./lighthouse.json
+          node -e 'const r = require("./lighthouse.json"); const s = r.categories?.accessibility?.score; if (r.runtimeError || typeof s !== "number" || s < 0.9) process.exitCode = 1; console.log("Lighthouse accessibility score", s);'

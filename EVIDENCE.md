@@ -153,3 +153,21 @@ CHAOS_PROPERTY_IMAGE_FAILURE=false
 Neither chaos switch will be enabled in Vercel Production. No Supabase
 records, sponsor records, secrets, or user data were changed during the
 drills.
+
+## Technical Implementation Verification
+
+The Neighborhood Listing Platform uses a Next.js production container for
+the frontend and API, with managed Supabase PostgreSQL for persistence.
+
+- Docker Compose built the production image and started the app on port 5000.
+- `GET /health` returned HTTP 200 and `{"status":"healthy","database":"connected"}`.
+- `GET /api/properties` returned the seeded Pinecrest Modern Villa listing.
+- The browser showed one of four listings after applying a search filter.
+- After restarting the app container, the health check passed and the same
+  seeded listing was still available.
+- Prior Lighthouse accessibility testing scored 100. See
+  [accessibility test notes](docs/accessibility-test-notes.md).
+- The keyboard and Windows Narrator test is documented above.
+- ChatGPT's semantic review and Gemini's accessibility review are documented
+  in the [AI review log](docs/ai-log.md).
+  - Axe Core 4.13.0 scanned the Docker-served homepage from Windows and reported 0 automated violations across 1 page.
