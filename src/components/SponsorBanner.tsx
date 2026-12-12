@@ -47,10 +47,12 @@ export default function SponsorBanner({
   const disclosure =
     sponsor.sponsoredLabel ?? "Sponsored";
 
-  const clickUrl =
+    const clickUrl =
     `/api/sponsor-click?sponsorId=${encodeURIComponent(
       sponsor.id,
-    )}&placement=${encodeURIComponent(placement)}`;
+    )}&placement=${encodeURIComponent(
+      placement,
+    )}&pageContext=${encodeURIComponent(pageContext)}`;
 
   return (
     <aside
